@@ -33,6 +33,24 @@ a{color:#ED1E79}a:hover{color:#FF6FA8}
 .taler-papir{transition:scale .25s ease, rotate .25s ease}
 .taler:hover .taler-papir{scale:1.06;rotate:-2.5deg}
 .kikkehull{transition:clip-path .18s ease-out}
+.meny-knapp{background-color:#000;color:#fff;transition:background-color .3s ease,color .3s ease,border-color .3s ease}
+.meny-knapp:hover{background-color:#222}
+.meny-knapp[aria-expanded="true"]{background-color:#fff;color:#000}
+.strek{transform-box:view-box;transform-origin:12px 12px;transition:transform .4s cubic-bezier(.7,0,.25,1),opacity .2s ease}
+.meny-knapp[aria-expanded="true"] .s1{transform:translateY(5px) rotate(45deg)}
+.meny-knapp[aria-expanded="true"] .s2{opacity:0;transform:scaleX(0)}
+.meny-knapp[aria-expanded="true"] .s3{transform:translateY(-5px) rotate(-45deg)}
+.hovedmeny{opacity:0;transform:translateY(-16px);clip-path:inset(0 0 100% 0);visibility:hidden;pointer-events:none;transition:opacity .35s ease,transform .45s cubic-bezier(.2,.8,.2,1),clip-path .45s cubic-bezier(.2,.8,.2,1),visibility 0s linear .45s}
+.hovedmeny[data-open="true"]{opacity:1;transform:none;clip-path:inset(0 0 0 0);visibility:visible;pointer-events:auto;transition:opacity .35s ease,transform .45s cubic-bezier(.2,.8,.2,1),clip-path .45s cubic-bezier(.2,.8,.2,1),visibility 0s}
+.meny-lenke{opacity:0;transform:translateY(14px);transition:opacity .3s ease,transform .4s cubic-bezier(.2,.8,.2,1),color .2s ease}
+.hovedmeny[data-open="true"] .meny-lenke{opacity:1;transform:none}
+.hovedmeny[data-open="true"] .meny-lenke:nth-child(1){transition-delay:.08s}
+.hovedmeny[data-open="true"] .meny-lenke:nth-child(2){transition-delay:.13s}
+.hovedmeny[data-open="true"] .meny-lenke:nth-child(3){transition-delay:.18s}
+.hovedmeny[data-open="true"] .meny-lenke:nth-child(4){transition-delay:.23s}
+.hovedmeny[data-open="true"] .meny-lenke:nth-child(5){transition-delay:.3s}
+.hovedmeny .meny-lenke:not(:last-child):hover{color:#ED1E79}
+@media (prefers-reduced-motion: reduce){.strek,.hovedmeny,.hovedmeny[data-open="true"],.meny-lenke,.meny-knapp{transition:none!important}}
 @media (max-width: 760px){.you-bakgrunn{display:none}}
 .you-bakgrunn{overflow:hidden}
 @media (prefers-reduced-motion: reduce){.kikkehull{transition:none}}
@@ -47,49 +65,42 @@ a{color:#ED1E79}a:hover{color:#FF6FA8}
 
 <div style="background: #000; color: #fff; font-family: 'Neutro', 'Helvetica Neue', Arial, sans-serif; font-weight: 800; min-height: 100vh; overflow-x: hidden">
 
-<div id="kikkeomrade" style="position: relative; overflow: hidden">
+<div id="kikkeomrade" class="kikkeomrade" style="position: relative; overflow: hidden">
 <header style="position: absolute; top: 0; left: 0; right: 0; z-index: 30; display: flex; align-items: center; justify-content: space-between; gap: 16px; max-width: 1440px; margin: 0 auto; padding: 24px clamp(20px, 4.5vw, 64px); box-sizing: border-box">
 <a href="#top" aria-label="Youth Impact Day 27, til toppen" style="display: flex; align-items: center; min-height: 44px">
 <img src="img/yid27-bug.svg" alt="YID27" style="display: block; height: 40px; width: auto">
 </a>
 <div style="display: flex; align-items: center; gap: 12px">
-<button type="button" aria-label="Åpne meny" id="menyknapp" aria-expanded="false" aria-controls="hovedmeny" style="display: inline-flex; align-items: center; justify-content: center; width: 48px; height: 48px; padding: 0; border: 2px solid #fff; border-radius: 999px; background: transparent; color: #fff; cursor: pointer; box-sizing: border-box">
-<span data-when="closed" style="display:contents">
-<svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><path d="M4 7h16"></path><path d="M4 12h16"></path><path d="M4 17h16"></path></svg>
-</span>
-<span data-when="open" hidden style="display:contents">
-<svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12"></path><path d="M18 6L6 18"></path></svg>
-</span>
+<button type="button" class="meny-knapp" aria-label="Åpne meny" id="menyknapp" aria-expanded="false" aria-controls="hovedmeny" style="display: inline-flex; align-items: center; justify-content: center; width: 48px; height: 48px; padding: 0; border: 2px solid #fff; border-radius: 999px; cursor: pointer; box-sizing: border-box">
+<svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><path class="strek s1" d="M4 7h16"></path><path class="strek s2" d="M4 12h16"></path><path class="strek s3" d="M4 17h16"></path></svg>
 </button>
 </div>
-<span data-when="open" hidden style="display:contents">
-<nav id="hovedmeny" aria-label="Hovedmeny" style="position: absolute; top: 100%; left: 0; right: 0; background: #000; border-top: 1px solid #222; border-bottom: 4px solid #ED1E79; padding: 24px clamp(20px, 4.5vw, 64px) 40px; box-sizing: border-box; display: flex; flex-direction: column">
-<a href="#om" style="color: #fff; text-decoration: none; padding: 12px 0; font-family: 'Roulte', Georgia, serif; font-weight: 400; font-size: clamp(36px, 6vw, 64px); line-height: 1">OM DAGEN</a>
-<a href="#talere" style="color: #fff; text-decoration: none; padding: 12px 0; font-family: 'Roulte', Georgia, serif; font-weight: 400; font-size: clamp(36px, 6vw, 64px); line-height: 1">TALERE</a>
-<a href="#program" style="color: #fff; text-decoration: none; padding: 12px 0; font-family: 'Roulte', Georgia, serif; font-weight: 400; font-size: clamp(36px, 6vw, 64px); line-height: 1">PROGRAM</a>
-<a href="#praktisk" style="color: #fff; text-decoration: none; padding: 12px 0; font-family: 'Roulte', Georgia, serif; font-weight: 400; font-size: clamp(36px, 6vw, 64px); line-height: 1">PRAKTISK</a>
-<a href="https://zevent.qondor.com/youthimpactday2027" style="align-self: flex-start; display: inline-flex; align-items: center; gap: 10px; min-height: 56px; margin-top: 20px; padding: 0 32px; border-radius: 999px; background: #F83C8A; color: #000; text-decoration: none; font-size: 18px; box-sizing: border-box">Meld deg på
+<nav id="hovedmeny" class="hovedmeny" data-open="false" aria-label="Hovedmeny" style="position: absolute; top: 100%; left: 0; right: 0; background: #000; border-top: 1px solid #222; border-bottom: 4px solid #ED1E79; padding: 24px clamp(20px, 4.5vw, 64px) 40px; box-sizing: border-box; display: flex; flex-direction: column">
+<a class="meny-lenke" href="#om" style="color: #fff; text-decoration: none; padding: 12px 0; font-family: 'Roulte', Georgia, serif; font-weight: 400; font-size: clamp(36px, 6vw, 64px); line-height: 1">OM DAGEN</a>
+<a class="meny-lenke" href="#talere" style="color: #fff; text-decoration: none; padding: 12px 0; font-family: 'Roulte', Georgia, serif; font-weight: 400; font-size: clamp(36px, 6vw, 64px); line-height: 1">TALERE</a>
+<a class="meny-lenke" href="#program" style="color: #fff; text-decoration: none; padding: 12px 0; font-family: 'Roulte', Georgia, serif; font-weight: 400; font-size: clamp(36px, 6vw, 64px); line-height: 1">PROGRAM</a>
+<a class="meny-lenke" href="#praktisk" style="color: #fff; text-decoration: none; padding: 12px 0; font-family: 'Roulte', Georgia, serif; font-weight: 400; font-size: clamp(36px, 6vw, 64px); line-height: 1">PRAKTISK</a>
+<a class="meny-lenke" href="https://zevent.qondor.com/youthimpactday2027" style="align-self: flex-start; display: inline-flex; align-items: center; gap: 10px; min-height: 56px; margin-top: 20px; padding: 0 32px; border-radius: 999px; background: #F83C8A; color: #000; text-decoration: none; font-size: 18px; box-sizing: border-box">Meld deg på
 <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14"></path><path d="M13 6l6 6-6 6"></path></svg>
 </a>
 </nav>
-</span>
 </header>
 
 <section id="top" style="position: relative; padding-top: 92px; background: linear-gradient(0deg, #ED1E79 0%, #000 60%)">
 <div class="you-bakgrunn" aria-hidden="true" style="position: absolute; inset: 0; z-index: 0; pointer-events: none">
 <img src="img/you.webp" alt="" style="position: absolute; left: 0; top: 0; width: 100vw; max-width: none; height: auto">
 </div>
-<div style="position: relative; z-index: 1; display: flex; flex-wrap: wrap; align-items: stretch; max-width: 1440px; margin: 0 auto; box-sizing: border-box">
+<div style="position: relative; display: flex; flex-wrap: wrap; align-items: stretch; max-width: 1440px; margin: 0 auto; box-sizing: border-box">
 <div style="flex: 1 1 260px; display: flex; flex-direction: row; flex-wrap: wrap; align-items: center; align-content: center; gap: clamp(28px, 3.2vw, 48px) clamp(24px, 4vw, 48px); padding: clamp(28px, 5vw, 96px) clamp(16px, 4.5vw, 64px); box-sizing: border-box; min-width: 0">
 <h1 style="margin: 0; width: clamp(130px, 26vw, 460px); max-width: 100%">
 <img src="img/yid27-logo.svg" alt="Youth Impact Day 27" style="display: block; width: 100%; height: auto">
 </h1>
 
-<div style="display: flex; flex-direction: column; align-items: flex-start; gap: 10px">
+<div style="position: relative; z-index: 6; display: flex; flex-direction: column; align-items: flex-start; gap: 10px">
 <a href="https://zevent.qondor.com/youthimpactday2027" style="display: inline-flex; align-items: center; gap: 8px; min-height: 44px; padding: 0 clamp(16px, 2vw, 28px); border-radius: 999px; background: #F83C8A; color: #000; text-decoration: none; font-size: clamp(13px, 1.2vw, 17px); box-sizing: border-box">Meld deg på
 <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14"></path><path d="M13 6l6 6-6 6"></path></svg>
 </a>
-<a href="#program" style="display: inline-flex; align-items: center; min-height: 44px; padding: 0 clamp(16px, 2vw, 28px); border-radius: 999px; border: 2px solid #fff; color: #fff; text-decoration: none; font-size: clamp(13px, 1.2vw, 17px); box-sizing: border-box">Se programmet</a>
+<a class="se-program" href="#program" style="display: inline-flex; align-items: center; min-height: 44px; padding: 0 clamp(16px, 2vw, 28px); border-radius: 999px; border: 2px solid #fff; background-color: #fff; color: #000; text-decoration: none; font-size: clamp(13px, 1.2vw, 17px); box-sizing: border-box">Se programmet</a>
 </div>
 </div>
 <div style="flex: 2.4 1 560px; display: flex; align-items: flex-end; min-width: 0; padding: 24px clamp(8px, 3vw, 48px) 0; box-sizing: border-box">
@@ -1008,7 +1019,7 @@ a{color:#ED1E79}a:hover{color:#FF6FA8}
 <img src="img/zevent-ord.svg" alt="Z Event" style="display: block; height: 17px; width: auto">
 </div>
 </div>
-<span>Z EVENT / <a href="#">[YID@zevent.no]</a></span>
+<span>Z EVENT / <a href="mailto:YID@zevent.no">YID@zevent.no</a></span>
 </div>
 <div style="max-width: 1440px; margin: 0 auto; padding: 0 clamp(20px, 4.5vw, 64px) 32px; box-sizing: border-box">
 <p style="margin: 0; padding-top: 20px; border-top: 1px solid #222; font-size: 11px; line-height: 1.8; letter-spacing: 0.06em; text-transform: uppercase; color: #9A9A9A">Foto: Ole Erik Almlid – Moment Studio / Erna Solberg – Agnete Brun / Lise Klaveness – Vegard Grøtt / Christian Træland – LICC / Martin Bech Holte – Agnete Brun</p>
@@ -1021,8 +1032,7 @@ a{color:#ED1E79}a:hover{color:#FF6FA8}
 (function(){
   var knapp=document.getElementById('menyknapp');
   function settMeny(apen){
-    document.querySelectorAll('[data-when="open"]').forEach(function(e){e.hidden=!apen;});
-    document.querySelectorAll('[data-when="closed"]').forEach(function(e){e.hidden=apen;});
+    document.getElementById('hovedmeny').setAttribute('data-open',apen?'true':'false');
     knapp.setAttribute('aria-expanded',apen?'true':'false');
     knapp.setAttribute('aria-label',apen?'Lukk meny':'Åpne meny');
   }
