@@ -32,7 +32,8 @@ a{color:#ED1E79}a:hover{color:#FF6FA8}
 .taler:hover .taler-navn{color:#ED1E79}
 .taler-papir{transition:scale .25s ease, rotate .25s ease}
 .taler:hover .taler-papir{scale:1.06;rotate:-2.5deg}
-.kikkehull{transition:clip-path .18s ease-out}
+.hull{position:absolute;left:0;top:0;width:190px;height:190px;border-radius:50%;overflow:hidden;clip-path:circle(50% at 50% 50%);opacity:0;transition:opacity .2s ease;will-change:transform,opacity;transform:translate3d(-9999px,0,0)}
+.hull-innhold{position:absolute;left:0;top:0;background:#000;padding:clamp(16px,1.5vw,32px) 1.2vw;box-sizing:border-box;will-change:transform}
 .meny-knapp{background-color:#000;color:#fff;transition:background-color .3s ease,color .3s ease,border-color .3s ease}
 .meny-knapp:hover{background-color:#222}
 .meny-knapp[aria-expanded="true"]{background-color:#fff;color:#000}
@@ -53,9 +54,10 @@ a{color:#ED1E79}a:hover{color:#FF6FA8}
 .hovedmeny[data-open="true"] .meny-lenke:nth-child(5){transition-delay:.3s}
 .hovedmeny .meny-lenke:not(:last-child):hover{color:#ED1E79}
 @media (prefers-reduced-motion: reduce){.strek,.hovedmeny,.hovedmeny[data-open="true"],.meny-lenke,.meny-knapp{transition:none!important}}
-@media (max-width: 760px){.you-bakgrunn{display:none}}
+@media (max-width: 760px){.you-bakgrunn{display:none}.hero-logo{position:absolute!important;width:1px!important;height:1px!important;overflow:hidden;clip:rect(0 0 0 0);clip-path:inset(50%);white-space:nowrap}}
 .you-bakgrunn{overflow:hidden;-webkit-mask-image:linear-gradient(#000 70%,transparent 100%);mask-image:linear-gradient(#000 70%,transparent 100%)}
-@media (prefers-reduced-motion: reduce){.kikkehull{transition:none}}
+.hero-bg{-webkit-mask-image:linear-gradient(#000 75%,transparent 100%);mask-image:linear-gradient(#000 75%,transparent 100%)}
+@media (prefers-reduced-motion: reduce){.hull{transition:none}}
 @media (prefers-reduced-motion: reduce){.taler-navn,.taler-papir{transition:none}.taler:hover .taler-papir{scale:none;rotate:none}}
 </style>
 
@@ -68,16 +70,16 @@ a{color:#ED1E79}a:hover{color:#FF6FA8}
 <div style="background: #000; color: #fff; font-family: 'Neutro', 'Helvetica Neue', Arial, sans-serif; font-weight: 800; min-height: 100vh; overflow-x: hidden">
 
 <div id="kikkeomrade" class="kikkeomrade" style="position: relative; overflow: hidden">
-<header style="position: absolute; top: 0; left: 0; right: 0; z-index: 30; display: flex; align-items: center; justify-content: space-between; gap: 16px; max-width: 1440px; margin: 0 auto; padding: 24px clamp(20px, 4.5vw, 64px); box-sizing: border-box">
-<a href="#top" aria-label="Youth Impact Day 27, til toppen" style="display: flex; align-items: center; min-height: 44px">
+<header style="position: absolute; top: 0; left: 0; right: 0; display: flex; align-items: center; justify-content: space-between; gap: 16px; max-width: 1440px; margin: 0 auto; padding: 24px clamp(20px, 4.5vw, 64px); box-sizing: border-box">
+<a href="#top" aria-label="Youth Impact Day 27, til toppen" style="position: relative; z-index: 1; display: flex; align-items: center; min-height: 44px">
 <img src="img/yid27-bug.svg" alt="YID27" style="display: block; height: 40px; width: auto">
 </a>
-<div style="display: flex; align-items: center; gap: 12px">
+<div style="position: relative; z-index: 30; display: flex; align-items: center; gap: 12px">
 <button type="button" class="meny-knapp" aria-label="Åpne meny" id="menyknapp" aria-expanded="false" aria-controls="hovedmeny" style="display: inline-flex; align-items: center; justify-content: center; width: 48px; height: 48px; padding: 0; border: 2px solid #fff; border-radius: 999px; cursor: pointer; box-sizing: border-box">
 <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><path class="strek s1" d="M4 7h16"></path><path class="strek s2" d="M4 12h16"></path><path class="strek s3" d="M4 17h16"></path></svg>
 </button>
 </div>
-<nav id="hovedmeny" class="hovedmeny" data-open="false" aria-label="Hovedmeny" style="position: absolute; top: 100%; left: 0; right: 0; background: #000; border-top: 1px solid #222; border-bottom: 4px solid #ED1E79; padding: 24px clamp(20px, 4.5vw, 64px) 40px; box-sizing: border-box; display: flex; flex-direction: column">
+<nav id="hovedmeny" class="hovedmeny" data-open="false" aria-label="Hovedmeny" style="position: absolute; z-index: 30; top: 100%; left: 0; right: 0; background: #000; border-top: 1px solid #222; border-bottom: 4px solid #ED1E79; padding: 24px clamp(20px, 4.5vw, 64px) 40px; box-sizing: border-box; display: flex; flex-direction: column">
 <a class="meny-lenke" href="#om" style="color: #fff; text-decoration: none; padding: 12px 0; font-family: 'Roulte', Georgia, serif; font-weight: 400; font-size: clamp(36px, 6vw, 64px); line-height: 1">OM DAGEN</a>
 <a class="meny-lenke" href="#talere" style="color: #fff; text-decoration: none; padding: 12px 0; font-family: 'Roulte', Georgia, serif; font-weight: 400; font-size: clamp(36px, 6vw, 64px); line-height: 1">TALERE</a>
 <a class="meny-lenke" href="#program" style="color: #fff; text-decoration: none; padding: 12px 0; font-family: 'Roulte', Georgia, serif; font-weight: 400; font-size: clamp(36px, 6vw, 64px); line-height: 1">PROGRAM</a>
@@ -89,12 +91,12 @@ a{color:#ED1E79}a:hover{color:#FF6FA8}
 </header>
 
 <section id="top" style="position: relative; padding-top: 92px; background: linear-gradient(0deg, #2E0F80 0%, #000 60%)">
-<div class="you-bakgrunn" aria-hidden="true" style="display: none; position: absolute; inset: 0; z-index: 0; pointer-events: none">
-<img src="img/you.webp" alt="" style="position: absolute; left: 0; top: -7vw; width: 100vw; max-width: none; height: auto">
+<div class="hero-bg" aria-hidden="true" style="position: absolute; inset: 0; z-index: 0; pointer-events: none; overflow: hidden">
+<img src="img/hero-bg.jpg" alt="" style="display: block; width: 100%; height: 100%; object-fit: cover; object-position: center">
 </div>
 <div style="position: relative; display: flex; flex-wrap: wrap; align-items: stretch; max-width: 1440px; margin: 0 auto; box-sizing: border-box">
 <div style="flex: 1 1 260px; display: flex; flex-direction: row; flex-wrap: wrap; align-items: center; align-content: center; gap: clamp(28px, 3.2vw, 48px) clamp(24px, 4vw, 48px); padding: clamp(28px, 5vw, 96px) clamp(16px, 4.5vw, 64px); box-sizing: border-box; min-width: 0">
-<h1 style="margin: 0; width: clamp(130px, 26vw, 460px); max-width: 100%">
+<h1 class="hero-logo" style="margin: 0; width: clamp(130px, 26vw, 460px); max-width: 100%">
 <img src="img/yid27-logo.svg" alt="Youth Impact Day 27" style="display: block; width: 100%; height: auto">
 </h1>
 
@@ -131,7 +133,7 @@ a{color:#ED1E79}a:hover{color:#FF6FA8}
 </div>
 </section>
 
-<section id="pamelding-topp" style="background-color: #2E0F80; min-height: clamp(320px, 33vw, 472px); display: flex; align-items: center">
+<section id="pamelding-topp" style="background: linear-gradient(180deg, #2E0F80 0%, #000 100%); min-height: clamp(320px, 33vw, 472px); display: flex; align-items: center">
 <div style="display: flex; flex-direction: column; align-items: center; justify-content: center; text-align: center; gap: clamp(20px, 2.4vw, 28px); max-width: 1000px; margin: 0 auto; padding: min(96px, 14vw) clamp(20px, 4.5vw, 64px) min(96px, 14vw); box-sizing: border-box; width: 100%">
 <h2 style="margin: 0; font-family: 'Roulte', Georgia, serif; font-weight: 400; font-size: clamp(58px, 14.5vw, 128px); line-height: 0.9; max-width: 927px; width: 100%">HVA SKAL BARNA DINE LEVE AV?</h2>
 <p style="margin: 0; font-size: clamp(17px, 1.6vw + 10px, 26px); line-height: 1.45; color: #fff; max-width: 560px; width: 100%">UNGE TRENGER EN VEI INN I ARBEIDSLIVET, OG DEN KAN DU VÆRE MED PÅ Å BYGGE.</p>
@@ -140,7 +142,9 @@ a{color:#ED1E79}a:hover{color:#FF6FA8}
 </a>
 </div>
 </section>
-<div id="kikkehull" class="kikkehull" aria-hidden="true" style="position: absolute; inset: 0; z-index: 5; pointer-events: none; background: #000; clip-path: circle(var(--r, 0px) at var(--x, 50%) var(--y, 50%)); overflow: hidden; padding: clamp(16px, 1.5vw, 32px) 1.2vw; box-sizing: border-box">
+<div id="kikkehull" class="kikkehull" aria-hidden="true" style="position: absolute; inset: 0; z-index: 5; pointer-events: none; overflow: hidden">
+<div class="hull">
+<div class="hull-innhold">
 <p style="margin: 0; font-family: 'Roulte', Georgia, serif; font-weight: 400; font-size: 2.9vw; line-height: 1.35; text-align: center; hyphens: none; color: #ED1E79">
 
 <span style="color: #ED1E79; white-space: nowrap">Kursvert</span>   
@@ -546,6 +550,8 @@ a{color:#ED1E79}a:hover{color:#FF6FA8}
 </p>
 </div>
 </div>
+</div>
+</div>
 
 <section id="praktisk" style="color: #000; background-color: #ffffff">
 <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 24px 40px; max-width: 1440px; margin: 0 auto; padding: 40px clamp(20px, 4.5vw, 64px); box-sizing: border-box">
@@ -556,14 +562,15 @@ a{color:#ED1E79}a:hover{color:#FF6FA8}
 </div>
 </section>
 
-<section id="om" style="background-color: #2E0F80">
+<div class="lang-gradient" style="background: linear-gradient(180deg, #000 0%, #2E0F80 100%)">
+<section id="om" style="background-color: transparent">
 <div style="display: flex; flex-direction: column; gap: clamp(28px, 3.5vw, 48px); max-width: 1440px; margin: 0 auto; padding: clamp(64px, 8vw, 112px) clamp(20px, 4.5vw, 64px); box-sizing: border-box">
 <div style="display: flex; flex-direction: column; gap: clamp(14px, 1.6vw, 22px)">
 
-<h2 style="margin: 0; font-family: 'Roulte', Georgia, serif; font-weight: 400; font-size: clamp(52px, 6.4vw, 92px); line-height: 0.92">DE HAR DRØMMENE.<br>DU HAR JOBBENE.</h2>
-<p style="margin: 6px 0 0; max-width: 1080px; font-family: 'Open Sans', sans-serif; font-weight: 500; font-size: clamp(22px, 2.5vw, 36px); line-height: 1.25; color: #fff">Mange unge venter på at noen skal gi dem en sjanse, til en sommerjobb, en deltidsjobb eller en fast stilling. Den noen kan være deg. Men hvordan?</p>
+<h2 style="margin: 0; font-family: 'Roulte', Georgia, serif; font-weight: 400; font-size: clamp(52px, 6.4vw, 92px); line-height: 0.92"><img src="img/drommene.webp" alt="De har drømmene." style="display: block; width: 14em; max-width: calc(100% + 0.37em); height: auto; margin: -0.3em 0 -0.04em -0.37em"><span style="display: block; font-size: min(2.15em, 14vw); line-height: 0.92">DU HAR JOBBENE.</span></h2>
+<p style="margin: 6px 0 0; max-width: 1080px; font-family: 'Open Sans', sans-serif; font-weight: 500; font-size: clamp(22px, 2.5vw, 36px); line-height: 1.25; color: #fff; text-align: left">Mange unge venter på at noen skal gi dem en sjanse, til en sommerjobb, en deltidsjobb eller en fast stilling. <br>Den noen kan være deg. Men hvordan?</p>
 </div>
-<div style="display: flex; flex-wrap: wrap; gap: clamp(32px, 4vw, 56px); background: #000; color: #fff; padding: clamp(28px, 3.5vw, 48px); box-sizing: border-box">
+<div style="display: flex; flex-wrap: wrap; gap: clamp(32px, 4vw, 56px); background: transparent; color: #fff; padding: clamp(28px, 3.5vw, 48px) 0; box-sizing: border-box">
 <div style="flex: 1 1 260px; display: flex; flex-direction: column; justify-content: space-around; gap: 24px">
 <div style="display: flex; flex-direction: column; gap: 10px">
 <span style="font-family: 'Roulte', Georgia, serif; font-weight: 400; font-size: clamp(64px, 7vw, 104px); line-height: 0.85; color: #ED1E79">6 av 10</span>
@@ -599,7 +606,7 @@ a{color:#ED1E79}a:hover{color:#FF6FA8}
 </div>
 </section>
 
-<section id="talere" style="background: #000; border-top: 1px solid #222">
+<section id="talere" style="border-top: 1px solid rgba(255,255,255,.12); background-color: transparent">
 <div style="display: flex; flex-direction: column; gap: 56px; max-width: 1440px; margin: 0 auto; padding: clamp(72px, 9vw, 128px) clamp(20px, 4.5vw, 64px); box-sizing: border-box">
 <div style="display: flex; flex-wrap: wrap; align-items: flex-end; justify-content: space-between; gap: 16px">
 <h2 style="margin: 0; font-family: 'Roulte', Georgia, serif; font-weight: 400; font-size: clamp(52px, 6vw, 92px); line-height: 0.95">Talere</h2>
@@ -845,7 +852,7 @@ a{color:#ED1E79}a:hover{color:#FF6FA8}
 </div>
 </section>
 
-<section id="program" style="border-top: 1px solid #222; background-color: #000000">
+<section id="program" style="border-top: 1px solid rgba(255,255,255,.12); background-color: transparent">
 <div style="display: flex; flex-direction: column; gap: clamp(32px, 4vw, 56px); max-width: 1440px; margin: 0 auto; padding: clamp(72px, 9vw, 128px) clamp(20px, 4.5vw, 64px); box-sizing: border-box">
 <div style="display: flex; flex-direction: column; gap: 16px">
 <h2 style="margin: 0; font-family: 'Roulte', Georgia, serif; font-weight: 400; font-size: clamp(52px, 6vw, 92px); line-height: 0.95">Program</h2>
@@ -1001,7 +1008,7 @@ a{color:#ED1E79}a:hover{color:#FF6FA8}
 </div>
 </section>
 
-<section id="pamelding" style="background: linear-gradient(0deg, #2E0F80 0%, #000 100%)">
+<section id="pamelding" style="background: transparent">
 <div style="display: flex; flex-direction: column; align-items: center; text-align: center; gap: 28px; max-width: 1000px; margin: 0 auto; padding: clamp(96px, 11vw, 160px) clamp(20px, 4.5vw, 64px); box-sizing: border-box">
 <h2 style="margin: 0; font-family: 'Roulte', Georgia, serif; font-weight: 400; font-size: clamp(60px, 8.5vw, 128px); line-height: 0.9">SIKRE DEG PLASS</h2>
 <p style="margin: 0; font-size: 20px; line-height: 1.5; color: #fff; max-width: 560px">FÅ BILLETTER TILGJENGELIG, <br>500 er alt revet bort</p>
@@ -1010,6 +1017,7 @@ a{color:#ED1E79}a:hover{color:#FF6FA8}
 </a>
 </div>
 </section>
+</div>
 
 <footer style="background: #000">
 <div style="display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 20px 40px; max-width: 1440px; margin: 0 auto; padding: 40px clamp(20px, 4.5vw, 64px); box-sizing: border-box; font-size: 15px; color: #CFCFCF">
@@ -1021,7 +1029,7 @@ a{color:#ED1E79}a:hover{color:#FF6FA8}
 <img src="img/zevent-ord.svg" alt="Z Event" style="display: block; height: 17px; width: auto">
 </div>
 </div>
-<span>Z EVENT / <a href="mailto:YID@zevent.no">YID@zevent.no</a></span>
+<span>Z EVENT / <a href="mailto:live@zevent.no">live@zevent.no</a></span>
 </div>
 <div style="max-width: 1440px; margin: 0 auto; padding: 0 clamp(20px, 4.5vw, 64px) 32px; box-sizing: border-box">
 <p style="margin: 0; padding-top: 20px; border-top: 1px solid #222; font-size: 11px; line-height: 1.8; letter-spacing: 0.06em; text-transform: uppercase; color: #9A9A9A">Foto: Ole Erik Almlid – Moment Studio / Erna Solberg – Agnete Brun / Lise Klaveness – Vegard Grøtt / Christian Træland – LICC / Martin Bech Holte – Agnete Brun</p>
@@ -1042,12 +1050,18 @@ a{color:#ED1E79}a:hover{color:#FF6FA8}
   knapp.addEventListener('click',function(){apen=!apen;settMeny(apen);});
   document.querySelectorAll('#hovedmeny a').forEach(function(a){a.addEventListener('click',function(){apen=false;settMeny(false);});});
   document.addEventListener('keydown',function(e){if(e.key==='Escape'&&apen){apen=false;settMeny(false);knapp.focus();}});
-  var omr=document.getElementById('kikkeomrade'), hull=document.getElementById('kikkehull');
-  function flytt(e,r){ if(e.pointerType&&e.pointerType!=='mouse')return; var b=hull.getBoundingClientRect();
-    hull.style.setProperty('--x',(e.clientX-b.left)+'px'); hull.style.setProperty('--y',(e.clientY-b.top)+'px'); if(r!==null)hull.style.setProperty('--r',r);}
-  omr.addEventListener('pointerenter',function(e){flytt(e,'clamp(60px, 6vw, 95px)');});
-  omr.addEventListener('pointermove',function(e){flytt(e,null);});
-  omr.addEventListener('pointerleave',function(e){flytt(e,'0px');});
+  var omr=document.getElementById('kikkeomrade'), el=document.getElementById('kikkehull');
+  var hull=el.firstElementChild, inner=hull.firstElementChild, r=95, px=0, py=0, raf=0;
+  function tegn(){ raf=0; var b=el.getBoundingClientRect(); var x=Math.round(px-b.left-r), y=Math.round(py-b.top-r);
+    hull.style.transform='translate3d('+x+'px,'+y+'px,0)'; inner.style.transform='translate3d('+(-x)+'px,'+(-y)+'px,0)'; }
+  function flytt(e,mode){ if(e.pointerType&&e.pointerType!=='mouse')return;
+    if(mode==='leave'){hull.style.opacity='0';return;}
+    if(mode==='enter'){ var b0=el.getBoundingClientRect(); inner.style.width=b0.width+'px'; inner.style.height=b0.height+'px';
+      r=Math.round(Math.min(95,Math.max(60,window.innerWidth*0.06))); hull.style.width=hull.style.height=(r*2)+'px'; hull.style.opacity='1'; }
+    px=e.clientX; py=e.clientY; if(!raf) raf=requestAnimationFrame(tegn); }
+  omr.addEventListener('pointerenter',function(e){flytt(e,'enter');});
+  omr.addEventListener('pointermove',function(e){flytt(e,'move');});
+  omr.addEventListener('pointerleave',function(e){flytt(e,'leave');});
 })();
 </script>
 </body>
