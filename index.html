@@ -37,9 +37,11 @@ a{color:#ED1E79}a:hover{color:#FF6FA8}
 .meny-knapp:hover{background-color:#222}
 .meny-knapp[aria-expanded="true"]{background-color:#fff;color:#000}
 .strek{transform-box:view-box;transform-origin:12px 12px;transition:transform .4s cubic-bezier(.7,0,.25,1),opacity .2s ease}
-.meny-knapp[aria-expanded="true"] .s1{transform:translateY(5px) rotate(45deg)}
+.meny-knapp[aria-expanded="true"] .s1{transform:rotate(45deg) translateY(5px)}
 .meny-knapp[aria-expanded="true"] .s2{opacity:0;transform:scaleX(0)}
-.meny-knapp[aria-expanded="true"] .s3{transform:translateY(-5px) rotate(-45deg)}
+.meny-knapp[aria-expanded="true"] .s3{transform:rotate(-45deg) translateY(-5px)}
+.meny-knapp:focus{outline:none}
+.meny-knapp:focus-visible{outline:2px solid #ED1E79;outline-offset:3px}
 .hovedmeny{opacity:0;transform:translateY(-16px);clip-path:inset(0 0 100% 0);visibility:hidden;pointer-events:none;transition:opacity .35s ease,transform .45s cubic-bezier(.2,.8,.2,1),clip-path .45s cubic-bezier(.2,.8,.2,1),visibility 0s linear .45s}
 .hovedmeny[data-open="true"]{opacity:1;transform:none;clip-path:inset(0 0 0 0);visibility:visible;pointer-events:auto;transition:opacity .35s ease,transform .45s cubic-bezier(.2,.8,.2,1),clip-path .45s cubic-bezier(.2,.8,.2,1),visibility 0s}
 .meny-lenke{opacity:0;transform:translateY(14px);transition:opacity .3s ease,transform .4s cubic-bezier(.2,.8,.2,1),color .2s ease}
@@ -52,7 +54,7 @@ a{color:#ED1E79}a:hover{color:#FF6FA8}
 .hovedmeny .meny-lenke:not(:last-child):hover{color:#ED1E79}
 @media (prefers-reduced-motion: reduce){.strek,.hovedmeny,.hovedmeny[data-open="true"],.meny-lenke,.meny-knapp{transition:none!important}}
 @media (max-width: 760px){.you-bakgrunn{display:none}}
-.you-bakgrunn{overflow:hidden}
+.you-bakgrunn{overflow:hidden;-webkit-mask-image:linear-gradient(#000 70%,transparent 100%);mask-image:linear-gradient(#000 70%,transparent 100%)}
 @media (prefers-reduced-motion: reduce){.kikkehull{transition:none}}
 @media (prefers-reduced-motion: reduce){.taler-navn,.taler-papir{transition:none}.taler:hover .taler-papir{scale:none;rotate:none}}
 </style>
@@ -88,7 +90,7 @@ a{color:#ED1E79}a:hover{color:#FF6FA8}
 
 <section id="top" style="position: relative; padding-top: 92px; background: linear-gradient(0deg, #ED1E79 0%, #000 60%)">
 <div class="you-bakgrunn" aria-hidden="true" style="position: absolute; inset: 0; z-index: 0; pointer-events: none">
-<img src="img/you.webp" alt="" style="position: absolute; left: 0; top: 0; width: 100vw; max-width: none; height: auto">
+<img src="img/you.webp" alt="" style="position: absolute; left: 0; top: -7vw; width: 100vw; max-width: none; height: auto">
 </div>
 <div style="position: relative; display: flex; flex-wrap: wrap; align-items: stretch; max-width: 1440px; margin: 0 auto; box-sizing: border-box">
 <div style="flex: 1 1 260px; display: flex; flex-direction: row; flex-wrap: wrap; align-items: center; align-content: center; gap: clamp(28px, 3.2vw, 48px) clamp(24px, 4vw, 48px); padding: clamp(28px, 5vw, 96px) clamp(16px, 4.5vw, 64px); box-sizing: border-box; min-width: 0">
@@ -547,10 +549,10 @@ a{color:#ED1E79}a:hover{color:#FF6FA8}
 
 <section id="praktisk" style="color: #000; background-color: #ffffff">
 <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 24px 40px; max-width: 1440px; margin: 0 auto; padding: 40px clamp(20px, 4.5vw, 64px); box-sizing: border-box">
-<div style="display: flex; flex-direction: column; gap: 6px"><span style="font-size: 13px; letter-spacing: 0.1em; text-transform: uppercase">Når</span><span style="font-family: Roulte, Georgia, serif; font-weight: 400; font-size: 34px; line-height: 1.05">10. FEBRUAR 2027<br>12:00 – 16:00</span></div>
-<div style="display: flex; flex-direction: column; gap: 6px"><span style="font-size: 13px; letter-spacing: 0.1em; text-transform: uppercase">Hvor</span><span style="font-family: Roulte, Georgia, serif; font-weight: 400; font-size: 34px; line-height: 1.05">COLOSSEUM KINO, OSLO</span></div>
-<div style="display: flex; flex-direction: column; gap: 6px"><span style="font-size: 13px; letter-spacing: 0.1em; text-transform: uppercase">For hvem</span><span style="font-family: Roulte, Georgia, serif; font-weight: 400; font-size: 34px; line-height: 1.05">DU SOM TRENGER FREMTIDENS TALENTER</span></div>
-<div style="display: flex; flex-direction: column; gap: 6px"><span style="font-size: 13px; letter-spacing: 0.1em; text-transform: uppercase">Pris</span><span style="font-family: Roulte, Georgia, serif; font-weight: 400; font-size: 34px; line-height: 1.05">NOK 1600,- eks mva.</span></div>
+<div style="display: flex; flex-direction: column; gap: 6px"><span style="font-size: clamp(18px, 1.8vw, 26px); letter-spacing: 0.06em; text-transform: uppercase">Når</span><span style="font-family: Roulte, Georgia, serif; font-weight: 400; font-size: 34px; line-height: 1.05">10. FEBRUAR 2027<br>12:00 – 16:00</span></div>
+<div style="display: flex; flex-direction: column; gap: 6px"><span style="font-size: clamp(18px, 1.8vw, 26px); letter-spacing: 0.06em; text-transform: uppercase">Hvor</span><span style="font-family: Roulte, Georgia, serif; font-weight: 400; font-size: 34px; line-height: 1.05">COLOSSEUM KINO, OSLO</span></div>
+<div style="display: flex; flex-direction: column; gap: 6px"><span style="font-size: clamp(18px, 1.8vw, 26px); letter-spacing: 0.06em; text-transform: uppercase">For hvem</span><span style="font-family: Roulte, Georgia, serif; font-weight: 400; font-size: 34px; line-height: 1.05">DU SOM TRENGER FREMTIDENS TALENTER</span></div>
+<div style="display: flex; flex-direction: column; gap: 6px"><span style="font-size: clamp(18px, 1.8vw, 26px); letter-spacing: 0.06em; text-transform: uppercase">Pris</span><span style="font-family: Roulte, Georgia, serif; font-weight: 400; font-size: 34px; line-height: 1.05">NOK 1600,- eks mva.</span></div>
 </div>
 </section>
 
