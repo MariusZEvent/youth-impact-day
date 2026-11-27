@@ -34,7 +34,7 @@ a{color:#ED1E79}a:hover{color:#FF6FA8}
 .taler:hover .taler-papir{scale:1.06;rotate:-2.5deg}
 .kikkehull{transition:clip-path .18s ease-out}
 @media (max-width: 760px){.you-bakgrunn{display:none}}
-.you-bakgrunn{background:linear-gradient(0deg,#ED1E79 0%,rgba(237,30,121,.3) 50%,rgba(237,30,121,.05) 90%);-webkit-mask:url(img/you-maske.svg) no-repeat left -2.57vw bottom -5.8vw/99vw auto;mask:url(img/you-maske.svg) no-repeat left -2.57vw bottom -5.8vw/99vw auto}
+.you-bakgrunn{overflow:hidden}
 @media (prefers-reduced-motion: reduce){.kikkehull{transition:none}}
 @media (prefers-reduced-motion: reduce){.taler-navn,.taler-papir{transition:none}.taler:hover .taler-papir{scale:none;rotate:none}}
 </style>
@@ -76,7 +76,9 @@ a{color:#ED1E79}a:hover{color:#FF6FA8}
 </header>
 
 <section id="top" style="position: relative; padding-top: 92px; background: linear-gradient(0deg, #ED1E79 0%, #000 60%)">
-<div class="you-bakgrunn" aria-hidden="true" style="position: absolute; inset: 0; z-index: 0; pointer-events: none"></div>
+<div class="you-bakgrunn" aria-hidden="true" style="position: absolute; inset: 0; z-index: 0; pointer-events: none">
+<img src="img/you.webp" alt="" style="position: absolute; left: 0; top: 0; width: 100vw; max-width: none; height: auto">
+</div>
 <div style="position: relative; z-index: 1; display: flex; flex-wrap: wrap; align-items: stretch; max-width: 1440px; margin: 0 auto; box-sizing: border-box">
 <div style="flex: 1 1 260px; display: flex; flex-direction: row; flex-wrap: wrap; align-items: center; align-content: center; gap: clamp(28px, 3.2vw, 48px) clamp(24px, 4vw, 48px); padding: clamp(28px, 5vw, 96px) clamp(16px, 4.5vw, 64px); box-sizing: border-box; min-width: 0">
 <h1 style="margin: 0; width: clamp(130px, 26vw, 460px); max-width: 100%">
