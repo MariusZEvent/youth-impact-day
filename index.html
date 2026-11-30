@@ -50,6 +50,10 @@ a{color:#ED1E79}a:hover{color:#FF6FA8}
 .taler:hover .taler-navn{color:#ED1E79}
 .taler-papir{transition:scale .25s ease, rotate .25s ease}
 .taler:hover .taler-papir{scale:1.06;rotate:-2.5deg}
+.partner-spor{animation:partnerRull 45s linear infinite}
+.partner-karusell:hover .partner-spor{animation-play-state:paused}
+@keyframes partnerRull{from{transform:translate3d(0,0,0)}to{transform:translate3d(-50%,0,0)}}
+@media (prefers-reduced-motion: reduce){.partner-spor{animation:none}}
 .hull{position:absolute;left:0;top:0;width:190px;height:190px;border-radius:50%;overflow:hidden;clip-path:circle(50% at 50% 50%);opacity:0;transition:opacity .2s ease;will-change:transform,opacity;transform:translate3d(-9999px,0,0)}
 .hull-innhold{position:absolute;left:0;top:0;background:#000;padding:clamp(16px,1.5vw,32px) 1.2vw;box-sizing:border-box;will-change:transform}
 .meny-knapp{background-color:#000;color:#fff;transition:background-color .3s ease,color .3s ease,border-color .3s ease}
@@ -591,7 +595,7 @@ a{color:#ED1E79}a:hover{color:#FF6FA8}
 </div>
 <div style="display: flex; flex-wrap: wrap; gap: clamp(32px, 4vw, 56px); background: transparent; color: #fff; padding: clamp(28px, 3.5vw, 48px) 0; box-sizing: border-box">
 <div style="flex: 1 1 260px; display: flex; flex-direction: column; justify-content: space-around; gap: 24px">
-<div style="display: flex; flex-direction: column; gap: 10px; width: 404px">
+<div style="display: flex; flex-direction: column; gap: 10px; width: 100%; max-width: 404px">
 <span style="font-family: 'Roulte', Georgia, serif; font-weight: 400; font-size: clamp(64px, 7vw, 104px); line-height: 0.85; color: #ED1E79">6 av 10</span>
 <span style="font-family: 'Neutro', 'Helvetica Neue', Arial, sans-serif; font-size: clamp(13px, 1.05vw, 16px); line-height: 1.4; letter-spacing: 0.02em; text-transform: uppercase">unge mellom 16 og 30 år sier at det er vanskelig å få jobb.</span>
 </div>
@@ -632,7 +636,7 @@ a{color:#ED1E79}a:hover{color:#FF6FA8}
 </div>
 <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(min(300px, 44%), 1fr)); gap: clamp(32px, 4vw, 48px) clamp(12px, 2.5vw, 32px)">
 
-<article class="taler" style="display: flex; flex-direction: column; gap: 20px">
+<article class="taler" style="display: grid; grid-row: span 3; grid-template-rows: subgrid; row-gap: 0; min-width: 0">
 <div>
 
 <img src="img/foto-lise.webp" alt="Lise Klaveness" loading="lazy" style="display: block; width: 88%; height: auto; aspect-ratio: 1; margin: 0 auto">
@@ -646,15 +650,11 @@ a{color:#ED1E79}a:hover{color:#FF6FA8}
 </div>
 </div>
 </div>
-<div style="display: flex; flex-direction: column; gap: 6px; padding: 0 4px">
-
-<span style="font-size: clamp(11px, 0.4vw + 9.5px, 13px); letter-spacing: 0.1em; text-transform: uppercase; color: #F83C8A">President, Norges Fotballforbund</span>
-
-<span style="font-size: clamp(13px, 0.8vw + 9.5px, 17px); line-height: 1.45; color: #E6E6E6; font-family: &quot;Ubuntu&quot;; font-weight: 500">Hvem får være med på laget i 2037?</span>
-</div>
+<span lang="nb" style="display: block; align-self: start; margin: 20px 4px 6px; font-size: clamp(11px, 0.4vw + 9.5px, 13px); letter-spacing: clamp(0.02em, 0.4vw, 0.1em); text-transform: uppercase; overflow-wrap: anywhere; hyphens: auto; -webkit-hyphens: auto; color: #F83C8A">President, Norges Fotballforbund</span>
+<span style="display: block; align-self: start; margin: 0 4px; font-size: clamp(13px, 0.8vw + 9.5px, 17px); line-height: 1.45; color: #E6E6E6; font-family: &quot;Ubuntu&quot;; font-weight: 500">Hvem får være med på laget i 2037?</span>
 </article>
 
-<article class="taler" style="display: flex; flex-direction: column; gap: 20px">
+<article class="taler" style="display: grid; grid-row: span 3; grid-template-rows: subgrid; row-gap: 0; min-width: 0">
 <div>
 
 <img src="img/foto-erna.webp" alt="Erna Solberg" loading="lazy" style="display: block; width: 88%; height: auto; aspect-ratio: 1; margin: 0 auto">
@@ -668,15 +668,11 @@ a{color:#ED1E79}a:hover{color:#FF6FA8}
 </div>
 </div>
 </div>
-<div style="display: flex; flex-direction: column; gap: 6px; padding: 0 4px">
-
-<span style="font-size: clamp(11px, 0.4vw + 9.5px, 13px); letter-spacing: 0.1em; text-transform: uppercase; color: #F83C8A">Stortingsrepresentant (H), tidl. statsminister</span>
-
-<span style="font-size: clamp(13px, 0.8vw + 9.5px, 17px); line-height: 1.45; color: #E6E6E6; font-family: &quot;Ubuntu&quot;; font-weight: 500">Kan vi stole på at fremtiden blir bra?</span>
-</div>
+<span lang="nb" style="display: block; align-self: start; margin: 20px 4px 6px; font-size: clamp(11px, 0.4vw + 9.5px, 13px); letter-spacing: clamp(0.02em, 0.4vw, 0.1em); text-transform: uppercase; overflow-wrap: anywhere; hyphens: auto; -webkit-hyphens: auto; color: #F83C8A">Stortingsrepresentant (H), tidl. statsminister</span>
+<span style="display: block; align-self: start; margin: 0 4px; font-size: clamp(13px, 0.8vw + 9.5px, 17px); line-height: 1.45; color: #E6E6E6; font-family: &quot;Ubuntu&quot;; font-weight: 500">Kan vi stole på at fremtiden blir bra?</span>
 </article>
 
-<article class="taler" style="display: flex; flex-direction: column; gap: 20px">
+<article class="taler" style="display: grid; grid-row: span 3; grid-template-rows: subgrid; row-gap: 0; min-width: 0">
 <div>
 
 <img src="img/foto-ole-erik.webp" alt="Ole Erik Almlid" loading="lazy" style="display: block; width: 88%; height: auto; aspect-ratio: 1; margin: 0 auto">
@@ -690,15 +686,11 @@ a{color:#ED1E79}a:hover{color:#FF6FA8}
 </div>
 </div>
 </div>
-<div style="display: flex; flex-direction: column; gap: 6px; padding: 0 4px">
-
-<span style="font-size: clamp(11px, 0.4vw + 9.5px, 13px); letter-spacing: 0.1em; text-transform: uppercase; color: #F83C8A">Administrerende direktør, NHO</span>
-
-<span style="font-size: clamp(13px, 0.8vw + 9.5px, 17px); line-height: 1.45; color: #E6E6E6; font-family: &quot;Ubuntu&quot;; font-weight: 500">Hvem skal gi oss den første sjansen?</span>
-</div>
+<span lang="nb" style="display: block; align-self: start; margin: 20px 4px 6px; font-size: clamp(11px, 0.4vw + 9.5px, 13px); letter-spacing: clamp(0.02em, 0.4vw, 0.1em); text-transform: uppercase; overflow-wrap: anywhere; hyphens: auto; -webkit-hyphens: auto; color: #F83C8A">Administrerende direktør, NHO</span>
+<span style="display: block; align-self: start; margin: 0 4px; font-size: clamp(13px, 0.8vw + 9.5px, 17px); line-height: 1.45; color: #E6E6E6; font-family: &quot;Ubuntu&quot;; font-weight: 500">Hvem skal gi oss den første sjansen?</span>
 </article>
 
-<article class="taler" style="display: flex; flex-direction: column; gap: 20px">
+<article class="taler" style="display: grid; grid-row: span 3; grid-template-rows: subgrid; row-gap: 0; min-width: 0">
 <div>
 
 <img src="img/foto-martin.webp" alt="Martin Bech Holte" loading="lazy" style="display: block; width: 88%; height: auto; aspect-ratio: 1; margin: 0 auto">
@@ -712,15 +704,11 @@ a{color:#ED1E79}a:hover{color:#FF6FA8}
 </div>
 </div>
 </div>
-<div style="display: flex; flex-direction: column; gap: 6px; padding: 0 4px">
-
-<span style="font-size: clamp(11px, 0.4vw + 9.5px, 13px); letter-spacing: 0.1em; text-transform: uppercase; color: #F83C8A">Forfatter og samfunnsøkonom</span>
-
-<span style="font-size: clamp(13px, 0.8vw + 9.5px, 17px); line-height: 1.45; color: #E6E6E6; font-family: &quot;Ubuntu&quot;; font-weight: 500">Norge er rikt. Blir vi det også?</span>
-</div>
+<span lang="nb" style="display: block; align-self: start; margin: 20px 4px 6px; font-size: clamp(11px, 0.4vw + 9.5px, 13px); letter-spacing: clamp(0.02em, 0.4vw, 0.1em); text-transform: uppercase; overflow-wrap: anywhere; hyphens: auto; -webkit-hyphens: auto; color: #F83C8A">Forfatter og samfunnsøkonom</span>
+<span style="display: block; align-self: start; margin: 0 4px; font-size: clamp(13px, 0.8vw + 9.5px, 17px); line-height: 1.45; color: #E6E6E6; font-family: &quot;Ubuntu&quot;; font-weight: 500">Norge er rikt. Blir vi det også?</span>
 </article>
 
-<article class="taler" style="display: flex; flex-direction: column; gap: 20px">
+<article class="taler" style="display: grid; grid-row: span 3; grid-template-rows: subgrid; row-gap: 0; min-width: 0">
 <div>
 
 <img src="img/foto-christian.webp" alt="Christian Træland" loading="lazy" style="display: block; width: 88%; height: auto; aspect-ratio: 1; margin: 0 auto">
@@ -734,15 +722,11 @@ a{color:#ED1E79}a:hover{color:#FF6FA8}
 </div>
 </div>
 </div>
-<div style="display: flex; flex-direction: column; gap: 6px; padding: 0 4px">
-
-<span style="font-size: clamp(11px, 0.4vw + 9.5px, 13px); letter-spacing: 0.1em; text-transform: uppercase; color: #F83C8A">Gründer og daglig leder, LICC</span>
-
-<span style="font-size: clamp(13px, 0.8vw + 9.5px, 17px); line-height: 1.45; color: #E6E6E6; font-family: &quot;Ubuntu&quot;; font-weight: 500">Åpning</span>
-</div>
+<span lang="nb" style="display: block; align-self: start; margin: 20px 4px 6px; font-size: clamp(11px, 0.4vw + 9.5px, 13px); letter-spacing: clamp(0.02em, 0.4vw, 0.1em); text-transform: uppercase; overflow-wrap: anywhere; hyphens: auto; -webkit-hyphens: auto; color: #F83C8A">Gründer og daglig leder, LICC</span>
+<span style="display: block; align-self: start; margin: 0 4px; font-size: clamp(13px, 0.8vw + 9.5px, 17px); line-height: 1.45; color: #E6E6E6; font-family: &quot;Ubuntu&quot;; font-weight: 500">Åpning</span>
 </article>
 
-<article class="taler" style="display: flex; flex-direction: column; gap: 20px">
+<article class="taler" style="display: grid; grid-row: span 3; grid-template-rows: subgrid; row-gap: 0; min-width: 0">
 <div>
 
 <img src="img/foto-plassholder.webp" alt="" loading="lazy" style="display: block; width: 88%; height: auto; aspect-ratio: 1; margin: 0 auto">
@@ -754,15 +738,11 @@ a{color:#ED1E79}a:hover{color:#FF6FA8}
 </div>
 </div>
 </div>
-<div style="display: flex; flex-direction: column; gap: 6px; padding: 0 4px">
-
-<span style="font-size: clamp(11px, 0.4vw + 9.5px, 13px); letter-spacing: 0.1em; text-transform: uppercase; color: #F83C8A">LICC</span>
-
-<span style="font-size: clamp(13px, 0.8vw + 9.5px, 17px); line-height: 1.45; color: #E6E6E6; font-family: &quot;Ubuntu&quot;; font-weight: 500">Åpning</span>
-</div>
+<span lang="nb" style="display: block; align-self: start; margin: 20px 4px 6px; font-size: clamp(11px, 0.4vw + 9.5px, 13px); letter-spacing: clamp(0.02em, 0.4vw, 0.1em); text-transform: uppercase; overflow-wrap: anywhere; hyphens: auto; -webkit-hyphens: auto; color: #F83C8A">LICC</span>
+<span style="display: block; align-self: start; margin: 0 4px; font-size: clamp(13px, 0.8vw + 9.5px, 17px); line-height: 1.45; color: #E6E6E6; font-family: &quot;Ubuntu&quot;; font-weight: 500">Åpning</span>
 </article>
 
-<article class="taler" style="display: flex; flex-direction: column; gap: 20px">
+<article class="taler" style="display: grid; grid-row: span 3; grid-template-rows: subgrid; row-gap: 0; min-width: 0">
 <div>
 
 <img src="img/foto-arbab.webp" alt="Arbab Dar" loading="lazy" style="display: block; width: 88%; height: auto; aspect-ratio: 1; margin: 0 auto">
@@ -776,15 +756,11 @@ a{color:#ED1E79}a:hover{color:#FF6FA8}
 </div>
 </div>
 </div>
-<div style="display: flex; flex-direction: column; gap: 6px; padding: 0 4px">
-
-<span style="font-size: clamp(11px, 0.4vw + 9.5px, 13px); letter-spacing: 0.1em; text-transform: uppercase; color: #F83C8A">CEO og Country Managing Partner, EY Norge</span>
-
-<span style="font-size: clamp(13px, 0.8vw + 9.5px, 17px); line-height: 1.45; color: #E6E6E6; font-family: &quot;Ubuntu&quot;; font-weight: 500">Hvor blir det bruk for oss?</span>
-</div>
+<span lang="nb" style="display: block; align-self: start; margin: 20px 4px 6px; font-size: clamp(11px, 0.4vw + 9.5px, 13px); letter-spacing: clamp(0.02em, 0.4vw, 0.1em); text-transform: uppercase; overflow-wrap: anywhere; hyphens: auto; -webkit-hyphens: auto; color: #F83C8A">CEO og Country Managing Partner, EY Norge</span>
+<span style="display: block; align-self: start; margin: 0 4px; font-size: clamp(13px, 0.8vw + 9.5px, 17px); line-height: 1.45; color: #E6E6E6; font-family: &quot;Ubuntu&quot;; font-weight: 500">Hvor blir det bruk for oss?</span>
 </article>
 
-<article class="taler" style="display: flex; flex-direction: column; gap: 20px">
+<article class="taler" style="display: grid; grid-row: span 3; grid-template-rows: subgrid; row-gap: 0; min-width: 0">
 <div>
 
 <img src="img/foto-silvija.webp" alt="Silvija Seres" loading="lazy" style="display: block; width: 88%; height: auto; aspect-ratio: 1; margin: 0 auto">
@@ -798,15 +774,11 @@ a{color:#ED1E79}a:hover{color:#FF6FA8}
 </div>
 </div>
 </div>
-<div style="display: flex; flex-direction: column; gap: 6px; padding: 0 4px">
-
-<span style="font-size: clamp(11px, 0.4vw + 9.5px, 13px); letter-spacing: 0.1em; text-transform: uppercase; color: #F83C8A">Investor, Technorocks</span>
-
-<span style="font-size: clamp(13px, 0.8vw + 9.5px, 17px); line-height: 1.45; color: #E6E6E6; font-family: &quot;Ubuntu&quot;; font-weight: 500">Hva må vi kunne når alle har AI?</span>
-</div>
+<span lang="nb" style="display: block; align-self: start; margin: 20px 4px 6px; font-size: clamp(11px, 0.4vw + 9.5px, 13px); letter-spacing: clamp(0.02em, 0.4vw, 0.1em); text-transform: uppercase; overflow-wrap: anywhere; hyphens: auto; -webkit-hyphens: auto; color: #F83C8A">Investor, Technorocks</span>
+<span style="display: block; align-self: start; margin: 0 4px; font-size: clamp(13px, 0.8vw + 9.5px, 17px); line-height: 1.45; color: #E6E6E6; font-family: &quot;Ubuntu&quot;; font-weight: 500">Hva må vi kunne når alle har AI?</span>
 </article>
 
-<article class="taler" style="display: flex; flex-direction: column; gap: 20px">
+<article class="taler" style="display: grid; grid-row: span 3; grid-template-rows: subgrid; row-gap: 0; min-width: 0">
 <div>
 
 <img src="img/foto-morten.webp" alt="Morten Borge" loading="lazy" style="display: block; width: 88%; height: auto; aspect-ratio: 1; margin: 0 auto">
@@ -820,15 +792,11 @@ a{color:#ED1E79}a:hover{color:#FF6FA8}
 </div>
 </div>
 </div>
-<div style="display: flex; flex-direction: column; gap: 6px; padding: 0 4px">
-
-<span style="font-size: clamp(11px, 0.4vw + 9.5px, 13px); letter-spacing: 0.1em; text-transform: uppercase; color: #F83C8A">Konsernsjef, Ferd</span>
-
-<span style="font-size: clamp(13px, 0.8vw + 9.5px, 17px); line-height: 1.45; color: #E6E6E6; font-family: &quot;Ubuntu&quot;; font-weight: 500">Hva ville dere satset på hvis dere var 17?</span>
-</div>
+<span lang="nb" style="display: block; align-self: start; margin: 20px 4px 6px; font-size: clamp(11px, 0.4vw + 9.5px, 13px); letter-spacing: clamp(0.02em, 0.4vw, 0.1em); text-transform: uppercase; overflow-wrap: anywhere; hyphens: auto; -webkit-hyphens: auto; color: #F83C8A">Konsernsjef, Ferd</span>
+<span style="display: block; align-self: start; margin: 0 4px; font-size: clamp(13px, 0.8vw + 9.5px, 17px); line-height: 1.45; color: #E6E6E6; font-family: &quot;Ubuntu&quot;; font-weight: 500">Hva ville dere satset på hvis dere var 17?</span>
 </article>
 
-<article class="taler" style="display: flex; flex-direction: column; gap: 20px">
+<article class="taler" style="display: grid; grid-row: span 3; grid-template-rows: subgrid; row-gap: 0; min-width: 0">
 <div>
 
 <img src="img/foto-marie.webp" alt="Marie Øymyr Moe" loading="lazy" style="display: block; width: 88%; height: auto; aspect-ratio: 1; margin: 0 auto">
@@ -842,15 +810,11 @@ a{color:#ED1E79}a:hover{color:#FF6FA8}
 </div>
 </div>
 </div>
-<div style="display: flex; flex-direction: column; gap: 6px; padding: 0 4px">
-
-<span style="font-size: clamp(11px, 0.4vw + 9.5px, 13px); letter-spacing: 0.1em; text-transform: uppercase; color: #F83C8A">CFO &amp; Head of Operations, FSN Capital</span>
-
-<span style="font-size: clamp(13px, 0.8vw + 9.5px, 17px); line-height: 1.45; color: #E6E6E6; font-family: &quot;Ubuntu&quot;; font-weight: 500">Hva ville dere satset på hvis dere var 17?</span>
-</div>
+<span lang="nb" style="display: block; align-self: start; margin: 20px 4px 6px; font-size: clamp(11px, 0.4vw + 9.5px, 13px); letter-spacing: clamp(0.02em, 0.4vw, 0.1em); text-transform: uppercase; overflow-wrap: anywhere; hyphens: auto; -webkit-hyphens: auto; color: #F83C8A">CFO &amp; Head of Operations, FSN Capital</span>
+<span style="display: block; align-self: start; margin: 0 4px; font-size: clamp(13px, 0.8vw + 9.5px, 17px); line-height: 1.45; color: #E6E6E6; font-family: &quot;Ubuntu&quot;; font-weight: 500">Hva ville dere satset på hvis dere var 17?</span>
 </article>
 
-<article class="taler" style="display: flex; flex-direction: column; gap: 20px">
+<article class="taler" style="display: grid; grid-row: span 3; grid-template-rows: subgrid; row-gap: 0; min-width: 0">
 <div>
 
 <img src="img/foto-marte.webp" alt="Marte Kopperstad" loading="lazy" style="display: block; width: 88%; height: auto; aspect-ratio: 1; margin: 0 auto">
@@ -864,12 +828,8 @@ a{color:#ED1E79}a:hover{color:#FF6FA8}
 </div>
 </div>
 </div>
-<div style="display: flex; flex-direction: column; gap: 6px; padding: 0 4px">
-
-<span style="font-size: clamp(11px, 0.4vw + 9.5px, 13px); letter-spacing: 0.1em; text-transform: uppercase; color: #F83C8A">Landsjef og leder for Private Banking, Nordea Norge</span>
-
-<span style="font-size: clamp(13px, 0.8vw + 9.5px, 17px); line-height: 1.45; color: #E6E6E6; font-family: &quot;Ubuntu&quot;; font-weight: 500">Hva ville dere satset på hvis dere var 17?</span>
-</div>
+<span lang="nb" style="display: block; align-self: start; margin: 20px 4px 6px; font-size: clamp(11px, 0.4vw + 9.5px, 13px); letter-spacing: clamp(0.02em, 0.4vw, 0.1em); text-transform: uppercase; overflow-wrap: anywhere; hyphens: auto; -webkit-hyphens: auto; color: #F83C8A">Landsjef og leder for Private Banking, Nordea Norge</span>
+<span style="display: block; align-self: start; margin: 0 4px; font-size: clamp(13px, 0.8vw + 9.5px, 17px); line-height: 1.45; color: #E6E6E6; font-family: &quot;Ubuntu&quot;; font-weight: 500">Hva ville dere satset på hvis dere var 17?</span>
 </article>
 
 </div>
@@ -879,15 +839,56 @@ a{color:#ED1E79}a:hover{color:#FF6FA8}
 <section id="partnere" aria-labelledby="partnere-tittel" style="border-top: 1px solid rgba(255,255,255,.12); background-color: transparent">
 <div style="display: flex; flex-direction: column; align-items: flex-start; gap: clamp(28px, 3.5vw, 48px); max-width: 1440px; margin: 0 auto; padding: clamp(56px, 7vw, 96px) clamp(20px, 4.5vw, 64px); box-sizing: border-box; text-align: left">
 <h2 id="partnere-tittel" style="margin: 0; font-family: 'Roulte', Georgia, serif; font-weight: 400; font-size: clamp(52px, 6vw, 92px); line-height: 0.95">Partnere</h2>
-<ul style="list-style: none; margin: 0; padding: 0; display: flex; flex-wrap: nowrap; justify-content: flex-start; align-items: center; gap: clamp(12px, 4vw, 64px); max-width: 1312px">
+<div class="partner-karusell" style="width: 100%; overflow: hidden; -webkit-mask-image: linear-gradient(90deg, transparent, #000 6%, #000 94%, transparent); mask-image: linear-gradient(90deg, transparent, #000 6%, #000 94%, transparent)">
+<div class="partner-spor" style="display: flex; width: max-content">
+<ul style="list-style: none; margin: 0; padding: 0 clamp(32px, 5vw, 80px) 0 0; display: flex; flex-wrap: nowrap; align-items: flex-end; gap: clamp(32px, 5vw, 80px); flex: 0 0 auto">
 
-<li style="flex: 0 0 auto"><img src="img/partner-nordea.svg" alt="Nordea" loading="lazy" style="display: block; height: calc(clamp(48px, 10vw, 150px) * 1.3); width: auto"></li>
+<li style="flex: 0 0 auto"><img src="img/partner-nordea.svg" alt="Nordea" style="display: block; height: calc(clamp(36px, 7vw, 110px) * 1); width: auto"></li>
 
-<li style="flex: 0 0 auto"><img src="img/partner-ice.svg" alt="ICE" loading="lazy" style="display: block; height: calc(clamp(48px, 10vw, 150px) * 1.3); width: auto"></li>
+<li style="flex: 0 0 auto"><img src="img/partner-ice.svg" alt="ICE" style="display: block; height: calc(clamp(36px, 7vw, 110px) * 1); width: auto"></li>
 
-<li style="flex: 0 0 auto"><img src="img/partner-ey.svg" alt="EY" loading="lazy" style="display: block; height: calc(clamp(48px, 10vw, 150px) * 1); width: auto"></li>
+<li style="flex: 0 0 auto"><img src="img/partner-ey.svg" alt="EY" style="display: block; height: calc(clamp(36px, 7vw, 110px) * 1); width: auto"></li>
+
+<li style="flex: 0 0 auto"><img src="img/partner-licc.svg" alt="LICC" style="display: block; height: calc(clamp(36px, 7vw, 110px) * 1); width: auto"></li>
+
+<li style="flex: 0 0 auto"><img src="img/partner-zevent.svg" alt="Z Event" style="display: block; height: calc(clamp(36px, 7vw, 110px) * 1); width: auto"></li>
+
+<li style="flex: 0 0 auto"><img src="img/partner-nordea.svg" alt="Nordea" style="display: block; height: calc(clamp(36px, 7vw, 110px) * 1); width: auto"></li>
+
+<li style="flex: 0 0 auto"><img src="img/partner-ice.svg" alt="ICE" style="display: block; height: calc(clamp(36px, 7vw, 110px) * 1); width: auto"></li>
+
+<li style="flex: 0 0 auto"><img src="img/partner-ey.svg" alt="EY" style="display: block; height: calc(clamp(36px, 7vw, 110px) * 1); width: auto"></li>
+
+<li style="flex: 0 0 auto"><img src="img/partner-licc.svg" alt="LICC" style="display: block; height: calc(clamp(36px, 7vw, 110px) * 1); width: auto"></li>
+
+<li style="flex: 0 0 auto"><img src="img/partner-zevent.svg" alt="Z Event" style="display: block; height: calc(clamp(36px, 7vw, 110px) * 1); width: auto"></li>
 
 </ul>
+<ul aria-hidden="true" style="list-style: none; margin: 0; padding: 0 clamp(32px, 5vw, 80px) 0 0; display: flex; flex-wrap: nowrap; align-items: flex-end; gap: clamp(32px, 5vw, 80px); flex: 0 0 auto">
+
+<li style="flex: 0 0 auto"><img src="img/partner-nordea.svg" alt="" style="display: block; height: calc(clamp(36px, 7vw, 110px) * 1); width: auto"></li>
+
+<li style="flex: 0 0 auto"><img src="img/partner-ice.svg" alt="" style="display: block; height: calc(clamp(36px, 7vw, 110px) * 1); width: auto"></li>
+
+<li style="flex: 0 0 auto"><img src="img/partner-ey.svg" alt="" style="display: block; height: calc(clamp(36px, 7vw, 110px) * 1); width: auto"></li>
+
+<li style="flex: 0 0 auto"><img src="img/partner-licc.svg" alt="" style="display: block; height: calc(clamp(36px, 7vw, 110px) * 1); width: auto"></li>
+
+<li style="flex: 0 0 auto"><img src="img/partner-zevent.svg" alt="" style="display: block; height: calc(clamp(36px, 7vw, 110px) * 1); width: auto"></li>
+
+<li style="flex: 0 0 auto"><img src="img/partner-nordea.svg" alt="" style="display: block; height: calc(clamp(36px, 7vw, 110px) * 1); width: auto"></li>
+
+<li style="flex: 0 0 auto"><img src="img/partner-ice.svg" alt="" style="display: block; height: calc(clamp(36px, 7vw, 110px) * 1); width: auto"></li>
+
+<li style="flex: 0 0 auto"><img src="img/partner-ey.svg" alt="" style="display: block; height: calc(clamp(36px, 7vw, 110px) * 1); width: auto"></li>
+
+<li style="flex: 0 0 auto"><img src="img/partner-licc.svg" alt="" style="display: block; height: calc(clamp(36px, 7vw, 110px) * 1); width: auto"></li>
+
+<li style="flex: 0 0 auto"><img src="img/partner-zevent.svg" alt="" style="display: block; height: calc(clamp(36px, 7vw, 110px) * 1); width: auto"></li>
+
+</ul>
+</div>
+</div>
 </div>
 </section>
 
@@ -895,155 +896,132 @@ a{color:#ED1E79}a:hover{color:#FF6FA8}
 <div style="display: flex; flex-direction: column; gap: clamp(32px, 4vw, 56px); max-width: 1440px; margin: 0 auto; padding: clamp(72px, 9vw, 128px) clamp(20px, 4.5vw, 64px); box-sizing: border-box">
 <div style="display: flex; flex-direction: column; gap: 16px">
 <h2 style="margin: 0; font-family: 'Roulte', Georgia, serif; font-weight: 400; font-size: clamp(52px, 6vw, 92px); line-height: 0.95">Program</h2>
-<p style="margin: 0; font-size: 17px; line-height: 1.5; color: #CFCFCF">Med forbehold om endringer.</p>
+<p style="margin: 0; font-size: 27px; line-height: 1.5; color: #CFCFCF; font-family: &quot;Ubuntu&quot;; font-weight: 400">Med forbehold om endringer.</p>
 </div>
-<ol style="list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column">
+<div class="program-bolker" style="display: flex; flex-direction: column; gap: clamp(20px, 2.5vw, 32px)">
 
-<li style="display: flex; flex-wrap: wrap; align-items: baseline; gap: 6px clamp(16px, 3vw, 32px); padding: 22px 0; border-top: 1px solid #333">
-<span style="flex: 0 0 auto; width: clamp(90px, 9vw, 130px); display: flex; flex-direction: column; gap: 2px; white-space: nowrap; font-size: clamp(15px, 1.3vw, 18px); line-height: 1.25; color: #F83C8A"><span>12.00</span></span>
-<span style="flex: 1 1 200px; display: flex; flex-direction: column; gap: 6px">
-<span style="font-family: 'Roulte', Georgia, serif; font-weight: 400; font-size: clamp(26px, 2.3vw, 34px); line-height: 1.1">Hvem skal gi oss den første sjansen?</span>
 
-<span style="font-size: 15px; line-height: 1.4; color: #CFCFCF">Ole Erik Almlid</span>
+<div style="display: flex; flex-direction: column; gap: clamp(8px, 1.5vw, 20px); padding: clamp(24px, 3vw, 48px) clamp(20px, 3.5vw, 56px); border: 1px solid rgba(255,255,255,.14); border-radius: 24px; background: rgba(255,255,255,.04); box-sizing: border-box">
+<div style="display: flex; flex-wrap: wrap; align-items: baseline; gap: 4px clamp(16px, 2vw, 32px); padding-bottom: clamp(8px, 1.2vw, 16px); border-bottom: 2px solid #F83C8A">
+<span style="font-family: 'Roulte', Georgia, serif; font-weight: 400; font-size: clamp(44px, 5.5vw, 88px); line-height: 0.95; white-space: nowrap; color: #F83C8A">12.00–13.40</span>
+</div>
+<ol style="list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; min-width: 0">
 
-</span>
+<li style="display: flex; flex-direction: column; gap: 8px; padding: clamp(16px, 2vw, 28px) 0; border-bottom: 1px solid rgba(255,255,255,.14)">
+<span style="font-family: 'Roulte', Georgia, serif; font-weight: 400; font-size: clamp(32px, 4vw, 64px); line-height: 1">Hvem skal gi oss den første sjansen?</span>
+
+<span style="font-family: 'Ubuntu', 'Helvetica Neue', Arial, sans-serif; font-weight: 400; font-size: clamp(18px, 1.7vw, 26px); line-height: 1.4; color: #ffffff; opacity: 1">Ole Erik Almlid</span>
+
 </li>
 
-<li style="display: flex; flex-wrap: wrap; align-items: baseline; gap: 6px clamp(16px, 3vw, 32px); padding: 22px 0; border-top: 1px solid #333">
-<span style="flex: 0 0 auto; width: clamp(90px, 9vw, 130px); display: flex; flex-direction: column; gap: 2px; white-space: nowrap; font-size: clamp(15px, 1.3vw, 18px); line-height: 1.25; color: #F83C8A"><span></span></span>
-<span style="flex: 1 1 200px; display: flex; flex-direction: column; gap: 6px">
-<span style="font-family: 'Roulte', Georgia, serif; font-weight: 400; font-size: clamp(26px, 2.3vw, 34px); line-height: 1.1">Åpning</span>
+<li style="display: flex; flex-direction: column; gap: 8px; padding: clamp(16px, 2vw, 28px) 0; border-bottom: 1px solid rgba(255,255,255,.14)">
+<span style="font-family: 'Roulte', Georgia, serif; font-weight: 400; font-size: clamp(32px, 4vw, 64px); line-height: 1">Åpning</span>
 
-<span style="font-size: 15px; line-height: 1.4; color: #CFCFCF">Christian og Brynjar</span>
+<span style="font-family: 'Ubuntu', 'Helvetica Neue', Arial, sans-serif; font-weight: 400; font-size: clamp(18px, 1.7vw, 26px); line-height: 1.4; color: #ffffff; opacity: 1">Christian og Brynjar</span>
 
-</span>
 </li>
 
-<li style="display: flex; flex-wrap: wrap; align-items: baseline; gap: 6px clamp(16px, 3vw, 32px); padding: 22px 0; border-top: 1px solid #333">
-<span style="flex: 0 0 auto; width: clamp(90px, 9vw, 130px); display: flex; flex-direction: column; gap: 2px; white-space: nowrap; font-size: clamp(15px, 1.3vw, 18px); line-height: 1.25; color: #F83C8A"><span></span></span>
-<span style="flex: 1 1 200px; display: flex; flex-direction: column; gap: 6px">
-<span style="font-family: 'Roulte', Georgia, serif; font-weight: 400; font-size: clamp(26px, 2.3vw, 34px); line-height: 1.1">Et smil er også en jobbkompetanse</span>
+<li style="display: flex; flex-direction: column; gap: 8px; padding: clamp(16px, 2vw, 28px) 0; border-bottom: 1px solid rgba(255,255,255,.14)">
+<span style="font-family: 'Roulte', Georgia, serif; font-weight: 400; font-size: clamp(32px, 4vw, 64px); line-height: 1">Et smil er også en jobbkompetanse</span>
 
-<span style="font-size: 15px; line-height: 1.4; color: #CFCFCF">ICE</span>
+<span style="font-family: 'Ubuntu', 'Helvetica Neue', Arial, sans-serif; font-weight: 400; font-size: clamp(18px, 1.7vw, 26px); line-height: 1.4; color: #ffffff; opacity: 1">ICE</span>
 
-</span>
 </li>
 
-<li style="display: flex; flex-wrap: wrap; align-items: baseline; gap: 6px clamp(16px, 3vw, 32px); padding: 22px 0; border-top: 1px solid #333">
-<span style="flex: 0 0 auto; width: clamp(90px, 9vw, 130px); display: flex; flex-direction: column; gap: 2px; white-space: nowrap; font-size: clamp(15px, 1.3vw, 18px); line-height: 1.25; color: #F83C8A"><span></span></span>
-<span style="flex: 1 1 200px; display: flex; flex-direction: column; gap: 6px">
-<span style="font-family: 'Roulte', Georgia, serif; font-weight: 400; font-size: clamp(26px, 2.3vw, 34px); line-height: 1.1">Hvor blir det bruk for oss?</span>
+<li style="display: flex; flex-direction: column; gap: 8px; padding: clamp(16px, 2vw, 28px) 0; border-bottom: 1px solid rgba(255,255,255,.14)">
+<span style="font-family: 'Roulte', Georgia, serif; font-weight: 400; font-size: clamp(32px, 4vw, 64px); line-height: 1">Hvor blir det bruk for oss?</span>
 
-<span style="font-size: 15px; line-height: 1.4; color: #CFCFCF">Arbab Dar, EY</span>
+<span style="font-family: 'Ubuntu', 'Helvetica Neue', Arial, sans-serif; font-weight: 400; font-size: clamp(18px, 1.7vw, 26px); line-height: 1.4; color: #ffffff; opacity: 1">Arbab Dar, EY</span>
 
-</span>
 </li>
 
-<li style="display: flex; flex-wrap: wrap; align-items: baseline; gap: 6px clamp(16px, 3vw, 32px); padding: 22px 0; border-top: 1px solid #333">
-<span style="flex: 0 0 auto; width: clamp(90px, 9vw, 130px); display: flex; flex-direction: column; gap: 2px; white-space: nowrap; font-size: clamp(15px, 1.3vw, 18px); line-height: 1.25; color: #F83C8A"><span></span></span>
-<span style="flex: 1 1 200px; display: flex; flex-direction: column; gap: 6px">
-<span style="font-family: 'Roulte', Georgia, serif; font-weight: 400; font-size: clamp(26px, 2.3vw, 34px); line-height: 1.1">Hva må vi kunne når alle har AI?</span>
+<li style="display: flex; flex-direction: column; gap: 8px; padding: clamp(16px, 2vw, 28px) 0; border-bottom: 1px solid rgba(255,255,255,.14)">
+<span style="font-family: 'Roulte', Georgia, serif; font-weight: 400; font-size: clamp(32px, 4vw, 64px); line-height: 1">Hva må vi kunne når alle har AI?</span>
 
-<span style="font-size: 15px; line-height: 1.4; color: #CFCFCF">Silvija Seres</span>
+<span style="font-family: 'Ubuntu', 'Helvetica Neue', Arial, sans-serif; font-weight: 400; font-size: clamp(18px, 1.7vw, 26px); line-height: 1.4; color: #ffffff; opacity: 1">Silvija Seres</span>
 
-</span>
 </li>
 
-<li style="display: flex; flex-wrap: wrap; align-items: baseline; gap: 6px clamp(16px, 3vw, 32px); padding: 22px 0; border-top: 1px solid #333">
-<span style="flex: 0 0 auto; width: clamp(90px, 9vw, 130px); display: flex; flex-direction: column; gap: 2px; white-space: nowrap; font-size: clamp(15px, 1.3vw, 18px); line-height: 1.25; color: #F83C8A"><span></span></span>
-<span style="flex: 1 1 200px; display: flex; flex-direction: column; gap: 6px">
-<span style="font-family: 'Roulte', Georgia, serif; font-weight: 400; font-size: clamp(26px, 2.3vw, 34px); line-height: 1.1">Hvem får være med på laget i 2037?</span>
+<li style="display: flex; flex-direction: column; gap: 8px; padding: clamp(16px, 2vw, 28px) 0; border-bottom: 1px solid rgba(255,255,255,.14)">
+<span style="font-family: 'Roulte', Georgia, serif; font-weight: 400; font-size: clamp(32px, 4vw, 64px); line-height: 1">Hvem får være med på laget i 2037?</span>
 
-<span style="font-size: 15px; line-height: 1.4; color: #CFCFCF">Lise Klaveness</span>
+<span style="font-family: 'Ubuntu', 'Helvetica Neue', Arial, sans-serif; font-weight: 400; font-size: clamp(18px, 1.7vw, 26px); line-height: 1.4; color: #ffffff; opacity: 1">Lise Klaveness</span>
 
-</span>
 </li>
 
-<li style="display: flex; flex-wrap: wrap; align-items: baseline; gap: 6px clamp(16px, 3vw, 32px); padding: 22px 0; border-top: 1px solid #333">
-<span style="flex: 0 0 auto; width: clamp(90px, 9vw, 130px); display: flex; flex-direction: column; gap: 2px; white-space: nowrap; font-size: clamp(15px, 1.3vw, 18px); line-height: 1.25; color: #F83C8A"><span></span></span>
-<span style="flex: 1 1 200px; display: flex; flex-direction: column; gap: 6px">
-<span style="font-family: 'Roulte', Georgia, serif; font-weight: 400; font-size: clamp(26px, 2.3vw, 34px); line-height: 1.1">Hva ville dere satset på hvis dere var 17?</span>
+<li style="display: flex; flex-direction: column; gap: 8px; padding: clamp(16px, 2vw, 28px) 0; border-bottom: 1px solid rgba(255,255,255,.14)">
+<span style="font-family: 'Roulte', Georgia, serif; font-weight: 400; font-size: clamp(32px, 4vw, 64px); line-height: 1">Hva ville dere satset på hvis dere var 17?</span>
 
-<span style="font-size: 15px; line-height: 1.4; color: #CFCFCF">Morten Borge, Marie Øymyr Moe og Marte Kopperstad</span>
+<span style="font-family: 'Ubuntu', 'Helvetica Neue', Arial, sans-serif; font-weight: 400; font-size: clamp(18px, 1.7vw, 26px); line-height: 1.4; color: #ffffff; opacity: 1">Morten Borge, Marie Øymyr Moe og Marte Kopperstad</span>
 
-</span>
-</li>
-
-<li style="display: flex; flex-wrap: wrap; align-items: baseline; gap: 6px clamp(16px, 3vw, 32px); padding: 22px 0; border-top: 1px solid #333">
-<span style="flex: 0 0 auto; width: clamp(90px, 9vw, 130px); display: flex; flex-direction: column; gap: 2px; white-space: nowrap; font-size: clamp(15px, 1.3vw, 18px); line-height: 1.25; color: #F83C8A"><span>13.40</span><span>–14.00</span></span>
-<span style="flex: 1 1 200px; display: flex; flex-direction: column; gap: 6px">
-<span style="font-family: 'Roulte', Georgia, serif; font-weight: 400; font-size: clamp(26px, 2.3vw, 34px); line-height: 1.1">Iskrempause og mingling</span>
-
-</span>
-</li>
-
-<li style="display: flex; flex-wrap: wrap; align-items: baseline; gap: 6px clamp(16px, 3vw, 32px); padding: 22px 0; border-top: 1px solid #333">
-<span style="flex: 0 0 auto; width: clamp(90px, 9vw, 130px); display: flex; flex-direction: column; gap: 2px; white-space: nowrap; font-size: clamp(15px, 1.3vw, 18px); line-height: 1.25; color: #F83C8A"><span></span></span>
-<span style="flex: 1 1 200px; display: flex; flex-direction: column; gap: 6px">
-<span style="font-family: 'Roulte', Georgia, serif; font-weight: 400; font-size: clamp(26px, 2.3vw, 34px); line-height: 1.1">10 000 kroner. Ti år. Hva kan skje?</span>
-
-<span style="font-size: 15px; line-height: 1.4; color: #CFCFCF">Nordea</span>
-
-</span>
-</li>
-
-<li style="display: flex; flex-wrap: wrap; align-items: baseline; gap: 6px clamp(16px, 3vw, 32px); padding: 22px 0; border-top: 1px solid #333">
-<span style="flex: 0 0 auto; width: clamp(90px, 9vw, 130px); display: flex; flex-direction: column; gap: 2px; white-space: nowrap; font-size: clamp(15px, 1.3vw, 18px); line-height: 1.25; color: #F83C8A"><span></span></span>
-<span style="flex: 1 1 200px; display: flex; flex-direction: column; gap: 6px">
-<span style="font-family: 'Roulte', Georgia, serif; font-weight: 400; font-size: clamp(26px, 2.3vw, 34px); line-height: 1.1">Åpen programpost</span>
-
-</span>
-</li>
-
-<li style="display: flex; flex-wrap: wrap; align-items: baseline; gap: 6px clamp(16px, 3vw, 32px); padding: 22px 0; border-top: 1px solid #333">
-<span style="flex: 0 0 auto; width: clamp(90px, 9vw, 130px); display: flex; flex-direction: column; gap: 2px; white-space: nowrap; font-size: clamp(15px, 1.3vw, 18px); line-height: 1.25; color: #F83C8A"><span></span></span>
-<span style="flex: 1 1 200px; display: flex; flex-direction: column; gap: 6px">
-<span style="font-family: 'Roulte', Georgia, serif; font-weight: 400; font-size: clamp(26px, 2.3vw, 34px); line-height: 1.1">Gi oss den første sjansen</span>
-
-<span style="font-size: 15px; line-height: 1.4; color: #CFCFCF">HR-sjefene fra TusenFryd, McDonald’s og Bitastad</span>
-
-</span>
-</li>
-
-<li style="display: flex; flex-wrap: wrap; align-items: baseline; gap: 6px clamp(16px, 3vw, 32px); padding: 22px 0; border-top: 1px solid #333">
-<span style="flex: 0 0 auto; width: clamp(90px, 9vw, 130px); display: flex; flex-direction: column; gap: 2px; white-space: nowrap; font-size: clamp(15px, 1.3vw, 18px); line-height: 1.25; color: #F83C8A"><span></span></span>
-<span style="flex: 1 1 200px; display: flex; flex-direction: column; gap: 6px">
-<span style="font-family: 'Roulte', Georgia, serif; font-weight: 400; font-size: clamp(26px, 2.3vw, 34px); line-height: 1.1">Kan vi stole på at fremtiden blir bra?</span>
-
-<span style="font-size: 15px; line-height: 1.4; color: #CFCFCF">Erna Solberg</span>
-
-</span>
-</li>
-
-<li style="display: flex; flex-wrap: wrap; align-items: baseline; gap: 6px clamp(16px, 3vw, 32px); padding: 22px 0; border-top: 1px solid #333">
-<span style="flex: 0 0 auto; width: clamp(90px, 9vw, 130px); display: flex; flex-direction: column; gap: 2px; white-space: nowrap; font-size: clamp(15px, 1.3vw, 18px); line-height: 1.25; color: #F83C8A"><span></span></span>
-<span style="flex: 1 1 200px; display: flex; flex-direction: column; gap: 6px">
-<span style="font-family: 'Roulte', Georgia, serif; font-weight: 400; font-size: clamp(26px, 2.3vw, 34px); line-height: 1.1">Norge er rikt. Blir vi det også?</span>
-
-<span style="font-size: 15px; line-height: 1.4; color: #CFCFCF">Martin Bech Holte</span>
-
-</span>
-</li>
-
-<li style="display: flex; flex-wrap: wrap; align-items: baseline; gap: 6px clamp(16px, 3vw, 32px); padding: 22px 0; border-top: 1px solid #333">
-<span style="flex: 0 0 auto; width: clamp(90px, 9vw, 130px); display: flex; flex-direction: column; gap: 2px; white-space: nowrap; font-size: clamp(15px, 1.3vw, 18px); line-height: 1.25; color: #F83C8A"><span></span></span>
-<span style="flex: 1 1 200px; display: flex; flex-direction: column; gap: 6px">
-<span style="font-family: 'Roulte', Georgia, serif; font-weight: 400; font-size: clamp(26px, 2.3vw, 34px); line-height: 1.1">Lansering av Sommerjobbjakten</span>
-
-<span style="font-size: 15px; line-height: 1.4; color: #CFCFCF">ToGet.work og ungdommene</span>
-
-</span>
-</li>
-
-<li style="display: flex; flex-wrap: wrap; align-items: baseline; gap: 6px clamp(16px, 3vw, 32px); padding: 22px 0; border-top: 1px solid #333">
-<span style="flex: 0 0 auto; width: clamp(90px, 9vw, 130px); display: flex; flex-direction: column; gap: 2px; white-space: nowrap; font-size: clamp(15px, 1.3vw, 18px); line-height: 1.25; color: #F83C8A"><span>16.00</span></span>
-<span style="flex: 1 1 200px; display: flex; flex-direction: column; gap: 6px">
-<span style="font-family: 'Roulte', Georgia, serif; font-weight: 400; font-size: clamp(26px, 2.3vw, 34px); line-height: 1.1">Avslutning</span>
-
-</span>
 </li>
 
 </ol>
+</div>
+
+
+
+
+
+<div style="display: flex; flex-wrap: wrap; align-items: center; gap: 8px clamp(16px, 3vw, 64px); padding: clamp(20px, 2.5vw, 32px) clamp(20px, 3.5vw, 56px); border: 1px solid transparent; border-radius: 24px; background: #F83C8A; color: #000; box-sizing: border-box">
+<span style="font-family: 'Roulte', Georgia, serif; font-weight: 400; font-size: clamp(36px, 4.5vw, 72px); line-height: 0.95; white-space: nowrap">13.40–14.00</span>
+<span style="font-family: 'Roulte', Georgia, serif; font-weight: 400; font-size: clamp(32px, 4vw, 64px); line-height: 1">Iskrempause og mingling</span>
+</div>
+
+
+
+<div style="display: flex; flex-direction: column; gap: clamp(8px, 1.5vw, 20px); padding: clamp(24px, 3vw, 48px) clamp(20px, 3.5vw, 56px); border: 1px solid rgba(255,255,255,.14); border-radius: 24px; background: rgba(255,255,255,.04); box-sizing: border-box">
+<div style="display: flex; flex-wrap: wrap; align-items: baseline; gap: 4px clamp(16px, 2vw, 32px); padding-bottom: clamp(8px, 1.2vw, 16px); border-bottom: 2px solid #F83C8A">
+<span style="font-family: 'Roulte', Georgia, serif; font-weight: 400; font-size: clamp(44px, 5.5vw, 88px); line-height: 0.95; white-space: nowrap; color: #F83C8A">14.00–16.00</span>
+</div>
+<ol style="list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; min-width: 0">
+
+<li style="display: flex; flex-direction: column; gap: 8px; padding: clamp(16px, 2vw, 28px) 0; border-bottom: 1px solid rgba(255,255,255,.14)">
+<span style="font-family: 'Roulte', Georgia, serif; font-weight: 400; font-size: clamp(32px, 4vw, 64px); line-height: 1">10 000 kroner. Ti år. Hva kan skje?</span>
+
+<span style="font-family: 'Ubuntu', 'Helvetica Neue', Arial, sans-serif; font-weight: 400; font-size: clamp(18px, 1.7vw, 26px); line-height: 1.4; color: #ffffff; opacity: 1">Nordea</span>
+
+</li>
+
+<li style="display: flex; flex-direction: column; gap: 8px; padding: clamp(16px, 2vw, 28px) 0; border-bottom: 1px solid rgba(255,255,255,.14)">
+<span style="font-family: 'Roulte', Georgia, serif; font-weight: 400; font-size: clamp(32px, 4vw, 64px); line-height: 1">Gi oss den første sjansen</span>
+
+<span style="font-family: 'Ubuntu', 'Helvetica Neue', Arial, sans-serif; font-weight: 400; font-size: clamp(18px, 1.7vw, 26px); line-height: 1.4; color: #ffffff; opacity: 1">HR-sjefene fra TusenFryd, McDonald’s og Bitastad</span>
+
+</li>
+
+<li style="display: flex; flex-direction: column; gap: 8px; padding: clamp(16px, 2vw, 28px) 0; border-bottom: 1px solid rgba(255,255,255,.14)">
+<span style="font-family: 'Roulte', Georgia, serif; font-weight: 400; font-size: clamp(32px, 4vw, 64px); line-height: 1">Kan vi stole på at fremtiden blir bra?</span>
+
+<span style="font-family: 'Ubuntu', 'Helvetica Neue', Arial, sans-serif; font-weight: 400; font-size: clamp(18px, 1.7vw, 26px); line-height: 1.4; color: #ffffff; opacity: 1">Erna Solberg</span>
+
+</li>
+
+<li style="display: flex; flex-direction: column; gap: 8px; padding: clamp(16px, 2vw, 28px) 0; border-bottom: 1px solid rgba(255,255,255,.14)">
+<span style="font-family: 'Roulte', Georgia, serif; font-weight: 400; font-size: clamp(32px, 4vw, 64px); line-height: 1">Norge er rikt. Blir vi det også?</span>
+
+<span style="font-family: 'Ubuntu', 'Helvetica Neue', Arial, sans-serif; font-weight: 400; font-size: clamp(18px, 1.7vw, 26px); line-height: 1.4; color: #ffffff; opacity: 1">Martin Bech Holte</span>
+
+</li>
+
+<li style="display: flex; flex-direction: column; gap: 8px; padding: clamp(16px, 2vw, 28px) 0; border-bottom: 1px solid rgba(255,255,255,.14)">
+<span style="font-family: 'Roulte', Georgia, serif; font-weight: 400; font-size: clamp(32px, 4vw, 64px); line-height: 1">Lansering av Sommerjobbjakten</span>
+
+<span style="font-family: 'Ubuntu', 'Helvetica Neue', Arial, sans-serif; font-weight: 400; font-size: clamp(18px, 1.7vw, 26px); line-height: 1.4; color: #ffffff; opacity: 1">ToGet.work og ungdommene</span>
+
+</li>
+
+<li style="display: flex; flex-direction: column; gap: 8px; padding: clamp(16px, 2vw, 28px) 0; border-bottom: 1px solid rgba(255,255,255,.14)">
+<span style="font-family: 'Roulte', Georgia, serif; font-weight: 400; font-size: clamp(32px, 4vw, 64px); line-height: 1">Avslutning</span>
+
+</li>
+
+</ol>
+</div>
+
+
+
+</div>
 </div>
 </section>
 
@@ -1062,11 +1040,6 @@ a{color:#ED1E79}a:hover{color:#FF6FA8}
 <div style="display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 20px 40px; max-width: 1440px; margin: 0 auto; padding: 40px clamp(20px, 4.5vw, 64px); box-sizing: border-box; font-size: 15px; color: #CFCFCF">
 <div style="display: flex; flex-direction: column; align-items: flex-start; gap: 20px">
 <img src="img/yid27-bug.svg" alt="Youth Impact Day 27" style="display: block; height: 48px; width: auto">
-<div style="display: flex; align-items: center; gap: 16px">
-<img src="img/licc.svg" alt="Licc" style="display: block; height: 22px; width: auto">
-<span aria-hidden="true" style="display: block; width: 1px; height: 18px; background: #444"></span>
-<img src="img/zevent-ord.svg" alt="Z Event" style="display: block; height: 17px; width: auto">
-</div>
 </div>
 <span>Z EVENT / <a target="_blank" rel="noopener noreferrer" href="mailto:live@zevent.no">live@zevent.no</a></span>
 </div>
