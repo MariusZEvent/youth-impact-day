@@ -79,6 +79,7 @@ p{text-wrap:pretty}
 .hovedmeny .meny-lenke:not(:last-child):hover{color:#ED1E79}
 @media (prefers-reduced-motion: reduce){.strek,.hovedmeny,.hovedmeny[data-open="true"],.meny-lenke,.meny-knapp{transition:none!important}}
 @media (max-width: 760px){.taler-rolle{hyphens:auto;-webkit-hyphens:auto;overflow-wrap:anywhere}}
+@media (max-width: 760px){.hero-knapp{min-height:32px!important;padding:0 12px!important;font-size:10px!important;gap:6px!important;border-width:1.5px!important}.hero-knapp svg{width:12px;height:12px}}
 @media (max-width: 760px){.hero-foto{margin-top:-16vw;padding-top:0!important}.boks-topp{min-height:0!important}.boks-topp-innhold{padding-top:20px!important}}
 @media (max-width: 760px){.you-bakgrunn{display:none}.hero-logo{position:absolute!important;width:1px!important;height:1px!important;overflow:hidden;clip:rect(0 0 0 0);clip-path:inset(50%);white-space:nowrap}}
 .you-bakgrunn{overflow:hidden;-webkit-mask-image:linear-gradient(#000 70%,transparent 100%);mask-image:linear-gradient(#000 70%,transparent 100%)}
@@ -127,10 +128,10 @@ p{text-wrap:pretty}
 </h1>
 
 <div style="position: relative; z-index: 6; display: flex; flex-direction: column; align-items: stretch; gap: 10px">
-<a target="_blank" rel="noopener noreferrer" href="https://zevent.qondor.com/youthimpactday2027" style="display: inline-flex; justify-content: center; align-items: center; gap: 8px; min-height: 44px; padding: 0 clamp(16px, 2vw, 28px); border: 2px solid transparent; border-radius: 999px; background: #F83C8A; color: #000; text-decoration: none; font-size: clamp(13px, 1.2vw, 17px); box-sizing: border-box">Kjøp billett
+<a target="_blank" rel="noopener noreferrer" class="hero-knapp" href="https://zevent.qondor.com/youthimpactday2027" style="display: inline-flex; justify-content: center; align-items: center; gap: 8px; min-height: 44px; padding: 0 clamp(16px, 2vw, 28px); border: 2px solid transparent; border-radius: 999px; background: #F83C8A; color: #000; text-decoration: none; font-size: clamp(13px, 1.2vw, 17px); box-sizing: border-box">Kjøp billett
 <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14"></path><path d="M13 6l6 6-6 6"></path></svg>
 </a>
-<a class="se-program" href="#program" style="display: inline-flex; justify-content: center; align-items: center; min-height: 44px; padding: 0 clamp(16px, 2vw, 28px); border-radius: 999px; border: 2px solid #fff; background-color: #fff; color: #000; text-decoration: none; font-size: clamp(13px, 1.2vw, 17px); box-sizing: border-box">Se programmet</a>
+<a class="se-program hero-knapp" href="#program" style="display: inline-flex; justify-content: center; align-items: center; min-height: 44px; padding: 0 clamp(16px, 2vw, 28px); border-radius: 999px; border: 2px solid #fff; background-color: #fff; color: #000; text-decoration: none; font-size: clamp(13px, 1.2vw, 17px); box-sizing: border-box">Se programmet</a>
 </div>
 </div>
 <div class="hero-foto" style="flex: 2.4 1 560px; display: flex; align-items: flex-end; min-width: 0; padding: 24px clamp(8px, 3vw, 48px) 0; box-sizing: border-box">
