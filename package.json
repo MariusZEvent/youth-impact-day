@@ -1,0 +1,12 @@
+{
+  "name": "youth-impact-day",
+  "version": "1.0.0",
+  "description": "Youth Impact Day 2027 website",
+  "private": true,
+  "scripts": {
+    "test": "echo \"No tests defined\""
+  },
+  "dependencies": {
+    "@vercel/analytics": "^1.4.1"
+  }
+}
